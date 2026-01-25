@@ -235,50 +235,31 @@
         </div>
       </section>
 
-      <!-- 문의 -->
+      <!-- 회사 정보 -->
       <section class="company-contact-section section">
-        <div class="contact-container">
+        <div class="contact-container-single">
           <div class="contact-info-card">
             <h2>NEXUSCORE</h2>
             <div class="company-details">
               <div class="detail-group">
                 <h3>본사</h3>
                 <div class="company-info">
-                  <div>📍 서울특별시 강남구 테헤란로 123</div>
-                  <div>📞 02-1234-5678</div>
-                  <div>📧 contact@nexuscore.co.kr</div>
+                  <div>📍 경기도 양평군 서종면 시인의마을길10 2층</div>
+                  <div>📧 nexuscore@nexuscore.co.kr</div>
                 </div>
               </div>
 
               <div class="detail-group">
                 <h3>사업자 정보</h3>
                 <div class="company-info">
-                  <div>사업자등록번호: 123-45-67890</div>
-                  <div>통신판매업신고: 2024-서울강남-1234</div>
-                  <div>대표이사: 김대표</div>
+                  <div>사업자등록번호: 165-81-03754</div>
+                  <div>대표이사: 박성현</div>
                 </div>
               </div>
             </div>
             
             <div class="contact-actions">
-              <a href="/support/" class="btn btn-primary">문의하기</a>
-              <a href="mailto:contact@nexuscore.co.kr" class="btn">이메일 보내기</a>
-            </div>
-          </div>
-
-          <div class="map-container">
-            <div class="map-placeholder">
-              <div class="map-icon">🗺️</div>
-              <h3>오시는 길</h3>
-              <p>
-                지하철 2호선 강남역 3번 출구<br>
-                도보 5분 거리
-              </p>
-              <div class="map-info">
-                <div>🚗 주차: 건물 지하 1-3층</div>
-                <div>🚇 지하철: 강남역 3번 출구</div>
-                <div>🚌 버스: 강남역 정류장</div>
-              </div>
+              <a href="mailto:nexuscore@nexuscore.co.kr" class="btn btn-primary">이메일 보내기</a>
             </div>
           </div>
         </div>
@@ -518,11 +499,9 @@
     }
 
     /* 연락처 */
-    .contact-container {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
-      align-items: start;
+    .contact-container-single {
+      max-width: 800px;
+      margin: 0 auto;
     }
 
     .contact-info-card {
@@ -530,6 +509,7 @@
       border: 1px solid var(--line);
       border-radius: 16px;
       padding: 3rem;
+      text-align: center;
     }
 
     .contact-info-card h2 {
@@ -540,6 +520,7 @@
 
     .company-details {
       margin-bottom: 3rem;
+      text-align: left;
     }
 
     .detail-group {
@@ -561,47 +542,7 @@
     .contact-actions {
       display: flex;
       gap: 1rem;
-    }
-
-    .map-container {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 3rem;
-    }
-
-    .map-placeholder {
-      text-align: center;
-    }
-
-    .map-icon {
-      font-size: 4rem;
-      margin-bottom: 1rem;
-    }
-
-    .map-placeholder h3 {
-      margin-bottom: 1rem;
-      color: var(--ink);
-    }
-
-    .map-placeholder p {
-      color: var(--muted);
-      margin-bottom: 2rem;
-      line-height: 1.5;
-    }
-
-    .map-info {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      text-align: left;
-    }
-
-    .map-info div {
-      color: var(--ink-secondary);
-      padding: 0.75rem;
-      background: var(--bg-secondary);
-      border-radius: 8px;
+      justify-content: center;
     }
 
     /* 반응형 */
@@ -624,8 +565,8 @@
         grid-template-columns: 1fr;
       }
       
-      .contact-container {
-        grid-template-columns: 1fr;
+      .contact-info-card {
+        padding: 2rem;
       }
       
       .contact-actions {
