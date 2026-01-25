@@ -1,10 +1,10 @@
-name: 🚀 Deploy to EC2
+name: 🐳 Deploy to EC2 (Docker)
 
 on:
   push:
     branches:
       - main
-  workflow_dispatch:  # 수동 실행 가능
+  workflow_dispatch:
 
 jobs:
   deploy:
@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     
     steps:
-      - name: 📦 Checkout code
+      - name: 📦 Checkout
         uses: actions/checkout@v4
       
       - name: 🔑 Setup SSH
@@ -25,7 +25,7 @@ jobs:
           mkdir -p ~/.ssh
           ssh-keyscan -H ${{ secrets.EC2_HOST }} >> ~/.ssh/known_hosts
       
-      - name: 🚀 Deploy to EC2
+      - name: 🐳 Deploy with Docker
         env:
           EC2_USER: ${{ secrets.EC2_USER }}
           EC2_HOST: ${{ secrets.EC2_HOST }}
@@ -33,32 +33,12 @@ jobs:
           ssh $EC2_USER@$EC2_HOST << 'ENDSSH'
             set -e
             
-            # 프로젝트 디렉토리로 이동
             cd ~/apps/all4fit
-            
-            # Git Pull
-            echo "🔄 Pulling latest code..."
             git pull origin main
             
-            # 수동 배포 (스크립트 없이)
-            echo "🚀 Running deployment..."
-            sudo mkdir -p /var/www/all4fit
-            sudo cp -r * /var/www/all4fit/
-            sudo rm -rf /var/www/all4fit/.git
-            sudo chown -R www-data:www-data /var/www/all4fit
-            sudo chmod -R 755 /var/www/all4fit
-            sudo systemctl reload nginx
+            cd ~/apps
+            docker compose build all4fit
+            docker compose up -d all4fit
             
-            echo "✅ Deployment completed!"
+            echo "✅ all4fit deployed!"
           ENDSSH
-      
-      - name: 🎉 Deployment Success
-        if: success()
-        run: |
-          echo "✅ all4fit deployed successfully to https://all4fit.co.kr"
-      
-      - name: ❌ Deployment Failed
-        if: failure()
-        run: |
-          echo "❌ Deployment failed. Check logs above."
-          exit 1
