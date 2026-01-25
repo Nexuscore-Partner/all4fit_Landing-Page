@@ -40,10 +40,14 @@ jobs:
             echo "🔄 Pulling latest code..."
             git pull origin main
             
-            # 배포 스크립트 실행
+            # 수동 배포 (스크립트 없이)
             echo "🚀 Running deployment..."
-            chmod +x scripts/deploy-with-git.sh
-            ./scripts/deploy-with-git.sh
+            sudo mkdir -p /var/www/all4fit
+            sudo cp -r * /var/www/all4fit/
+            sudo rm -rf /var/www/all4fit/.git
+            sudo chown -R www-data:www-data /var/www/all4fit
+            sudo chmod -R 755 /var/www/all4fit
+            sudo systemctl reload nginx
             
             echo "✅ Deployment completed!"
           ENDSSH
