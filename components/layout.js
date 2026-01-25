@@ -189,8 +189,9 @@ export function mountFooter(el) {
         
         <div class="footer-legal">
           <p>&copy; ${new Date().getFullYear()} ${brand.company}. All rights reserved.</p>
-          <p>주소: 서울특별시 강남구 테헤란로 123</p>
-          <p>전화: 02-1234-5678 | 이메일: contact@nexuscore.co.kr</p>
+          <p>본사: 경기도 양평군 서종면 시인의마을길10 2층</p>
+          <p>대표이사: 박성현 | 사업자번호: 165-81-03754</p>
+          <p>이메일: nexuscore@nexuscore.co.kr</p>
         </div>
       </div>
     </div>
