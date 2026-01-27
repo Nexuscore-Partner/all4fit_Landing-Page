@@ -1,25 +1,33 @@
-User-agent: *
+# 네이버 검색로봇(Yeti) 전용 설정
+User-agent: Yeti
 Allow: /
-
-# 관리자 페이지 및 개인정보 관련 페이지 제외
+# 관리자 페이지 제외
 Disallow: /admin/
 Disallow: /login.html
-Disallow: /policy/
 
-# 중요 페이지
+# 모든 검색엔진 로봇 설정
+User-agent: *
 Allow: /
+# 관리자 페이지 제외
+Disallow: /admin/
+Disallow: /login.html
+
+# 주요 페이지 명시적 허용
 Allow: /facilities/
 Allow: /programs/
 Allow: /coaches/
 Allow: /voucher/
 Allow: /support/
 Allow: /about/
+Allow: /policy/
 
-# 리소스 파일들
+# 리소스 파일 명시적 허용 (네이버 권장)
 Allow: /css/
 Allow: /js/
 Allow: /images/
 Allow: /data/
+Allow: /favicon.ico
+Allow: /manifest.json
 
 # 사이트맵
-Sitemap: https://allfit.nexuscore.co.kr/sitemap.xml
+Sitemap: https://all4fit.co.kr/sitemap.xml
